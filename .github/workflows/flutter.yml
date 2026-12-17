@@ -22,6 +22,13 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --release
+      - name: Check the APK can be installed
+        run: |
+          TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          $TOOLS/aapt2 dump badging $APK | grep -E "^(package|sdkVersion|targetSdkVersion|native-code)"
+          $TOOLS/apksigner verify --verbose --print-certs $APK
+          $TOOLS/zipalign -c -P 16 -v 4 $APK | tail -3
       - uses: actions/upload-artifact@v4
         with:
           name: gym-log-apk
