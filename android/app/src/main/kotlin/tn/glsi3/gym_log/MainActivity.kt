@@ -1,0 +1,5 @@
+package tn.glsi3.gym_log
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
